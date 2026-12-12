@@ -3,7 +3,6 @@ System Features
 
 
 <h1>Project Notes:</h1>
-<p>
   >Teacher and Student Account Login
   >Create Quiz – Allows teachers to create quizzes.
   >Encode Questions – Allows teachers to add questions, choices, and correct answers.
@@ -15,4 +14,3 @@ System Features
   >Teachers can view and export student results using only in a CSV file.
   >JSON files are used to store accounts, quizzes, and questions, while CSV files store quiz results.
   >The system does not support multiplayer quizzes, or advanced analytics.
-</p>
