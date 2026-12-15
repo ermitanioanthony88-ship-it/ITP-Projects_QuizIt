@@ -1,0 +1,23 @@
+# Local runtime data
+database/json/*.json
+database/csv/*.csv
+
+# Keep database directories in Git
+!database/json/.gitkeep
+!database/csv/.gitkeep
+
+# PHP
+*.log
+
+# IDE and editor files
+.vscode/
+.idea/
+*.sublime-project
+*.sublime-workspace
+
+# Operating system files
+.DS_Store
+Thumbs.db
+
+# Windows temporary files
+~$*
