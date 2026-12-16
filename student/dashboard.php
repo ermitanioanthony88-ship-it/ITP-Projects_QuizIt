@@ -12,7 +12,7 @@ $recentResult = count($recentResults) > 0 ? end($recentResults) : null;
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Student Dashboard</title>
-    <link rel="stylesheet" href="../style/css/style.css">
+    <link rel="stylesheet" href="../style/css/style.css?v=20261223">
 </head>
 <body class="workspace-page">
     <div class="app-shell">

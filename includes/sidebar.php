@@ -1,9 +1,9 @@
 <?php
-$currentPage = basename($_SERVER['PHP_SELF']);
+    $currentPage = basename($_SERVER['PHP_SELF']);
 ?>
 <aside class="app-sidebar">
     <a class="brand sidebar-brand" href="dashboard.php">
-        <img src="../assets/quizit-logo.webp" alt="">
+        <span class="brand-mark"><img src="../assets/quizit-logo.webp" alt=""></span>
         <span>QuizIt</span>
     </a>
 
@@ -22,11 +22,11 @@ $currentPage = basename($_SERVER['PHP_SELF']);
                 <span class="sidebar-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"></path></svg></span>
                 Create a Quiz
             </a>
-            <a class="sidebar-link" href="manage_quiz.php"<?= in_array($currentPage, ['manage_quiz.php', 'encode_questions.php'], true) ? ' aria-current="page"' : '' ?>>
+            <a class="sidebar-link" href="manage_quiz.php"<?= in_array($currentPage, ['manage_quiz.php', 'encode_questions.php', 'preview_quiz.php'], true) ? ' aria-current="page"' : '' ?>>
                 <span class="sidebar-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 4h14v16H5zM8 8h8M8 12h8M8 16h5"></path></svg></span>
                 My Quizzes
             </a>
-            <a class="sidebar-link" href="view_results.php"<?= $currentPage === 'view_results.php' ? ' aria-current="page"' : '' ?>>
+            <a class="sidebar-link" href="view_results.php"<?= in_array($currentPage, ['view_results.php', 'view_result.php'], true) ? ' aria-current="page"' : '' ?>>
                 <span class="sidebar-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 19V5M4 19h16M8 15v-4M13 15V7M18 15v-6"></path></svg></span>
                 Results
             </a>
@@ -49,4 +49,4 @@ $currentPage = basename($_SERVER['PHP_SELF']);
         </a>
     </div>
 </aside>
-<script src="../style/js/script.js" defer></script>
+<script src="../style/js/script.js?v=20261240" defer></script>

@@ -3,22 +3,17 @@ require_once __DIR__ . '/../includes/functions.php';
 requireRole('student');
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-    $quizId = strtoupper(trim($_POST['quiz_id'] ?? ''));
-    $quiz = findQuiz($quizId);
+    $publicQuizId = strtoupper(trim($_POST['quiz_id'] ?? ''));
+    $quiz = findPublishedQuiz($publicQuizId);
+
     if ($quiz === null) {
-        setMessage('error', 'Quiz ID was not found.');
+        setMessage('error', 'Published Quiz ID was not found.');
     } else {
-        $questions = loadJson('questions.json');
-        $hasQuestions = false;
-        foreach ($questions as $question) {
-            if ($question['quiz_id'] === $quizId) {
-                $hasQuestions = true;
-            }
-        }
-        if (!$hasQuestions) {
+        $questions = getQuizQuestions($quiz['quiz_id']);
+        if ($questions === []) {
             setMessage('error', 'This quiz does not have questions yet.');
         } else {
-            $_SESSION['active_quiz_id'] = $quizId;
+            $_SESSION['active_quiz_id'] = $quiz['quiz_id'];
             header('Location: take_quiz.php');
             exit;
         }
@@ -31,7 +26,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Enter Quiz ID</title>
-    <link rel="stylesheet" href="../style/css/style.css">
+    <link rel="stylesheet" href="../style/css/style.css?v=20261223">
 </head>
 <body class="workspace-page">
     <div class="app-shell">
@@ -46,7 +41,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
         <form method="POST">
             <label for="quiz_id">Quiz ID from your teacher</label>
-            <input id="quiz_id" name="quiz_id" placeholder="For example, 80254536" required>
+            <input id="quiz_id" name="quiz_id" placeholder="For example, QZ-48291" required>
             <button type="submit">Find Quiz <span aria-hidden="true">&rarr;</span></button>
         </form>
 

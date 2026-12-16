@@ -1,14 +1,33 @@
 <?php
-require_once __DIR__ . '/../includes/functions.php';
+    require_once __DIR__ . '/../includes/functions.php';
 
-if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-    $email = trim($_POST['email'] ?? '');
-    $password = $_POST['password'] ?? '';
-    $error = validateLogin($email, $password);
+    if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+        unset($_SESSION['field_messages'], $_SESSION['form_values']);
 
-    if ($error !== '') {
-        setMessage('error', $error);
-    } else {
+        $email = trim($_POST['email'] ?? '');
+        $password = $_POST['password'] ?? '';
+        $error = validateLogin($email, $password);
+
+        if ($error !== '') {
+            if ($email === '') {
+                setFieldMessage('email', 'Enter your email address.');
+            }
+            if ($password === '') {
+                setFieldMessage('password', 'Enter your password.');
+            }
+
+            setFormValues(['email' => $email]);
+            header('Location: student_login.php');
+            exit;
+        }
+
+        if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
+            setFormValues(['email' => $email], 'email');
+            setFieldMessage('email', 'Enter a valid email address.');
+            header('Location: student_login.php');
+            exit;
+        }
+
         $account = findAccountByRole($email, 'student');
 
         if ($account !== null && password_verify($password, $account['password'])) {
@@ -18,14 +37,17 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $_SESSION['email'] = $account['email'];
             $_SESSION['role'] = $account['role'];
             $_SESSION['section'] = $account['section'];
+            $_SESSION['student_id'] = $account['student_id'] ?? '';
 
             header('Location: ../student/dashboard.php');
             exit;
         }
 
-        setMessage('error', 'Incorrect student email or password.');
+        setFormValues(['email' => $email]);
+        setFieldMessage('password', 'Email or password is incorrect.');
+        header('Location: student_login.php');
+        exit;
     }
-}
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -33,12 +55,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Student Sign In | QuizIt</title>
-    <link rel="stylesheet" href="../style/css/style.css">
+    <link rel="stylesheet" href="../style/css/style.css?v=20261223">
 </head>
 <body class="auth-page">
     <div class="container form-container">
         <a class="brand auth-brand" href="../index.php">
-            <img src="../assets/quizit-logo.webp" alt="">
+            <span class="brand-mark"><img src="../assets/quizit-logo.webp" alt=""></span>
             <span>QuizIt</span>
         </a>
         <p class="eyebrow">Student account</p>
@@ -48,16 +70,19 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
         <form method="POST">
             <label for="email">Email</label>
-            <input class="input-with-icon input-email" id="email" type="email" name="email" placeholder="Enter your email address" required>
+            <input class="input-with-icon input-email" id="email" type="email" name="email" placeholder="Enter your email address" value="<?= formValue('email') ?>" required>
+            <?= renderFieldMessage('email') ?>
 
             <label for="password">Password</label>
             <div class="password-field">
                 <input class="input-with-icon input-password" id="password" type="password" name="password" placeholder="Enter your password" required>
                 <button class="password-toggle" type="button" data-password-toggle aria-label="Show password" aria-pressed="false"></button>
             </div>
+            <?= renderFieldMessage('password') ?>
 
             <button type="submit">Sign In as Student</button>
         </form>
+        <?php clearFormValues(); ?>
 
         <div class="form-footer">
             <p>Need a student account? <a href="../registration/student_register.php">Register</a></p>

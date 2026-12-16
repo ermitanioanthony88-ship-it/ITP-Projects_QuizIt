@@ -6,22 +6,34 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $title = trim($_POST['title'] ?? '');
     $subject = trim($_POST['subject'] ?? '');
     $error = validateQuiz($title, $subject);
+    $questionLimitInput = $_POST['question_limit'] ?? '';
+    $questionLimit = is_string($questionLimitInput)
+        ? filter_var($questionLimitInput, FILTER_VALIDATE_INT)
+        : false;
+
+    if ($error === '' && ($questionLimit === false || $questionLimit < 1)) {
+        $error = 'Number of questions must be a whole number of 1 or more.';
+    }
 
     if ($error !== '') {
         setMessage('error', $error);
     } else {
         $quizzes = loadJson('quizzes.json');
-        $quizId = strtoupper(substr(bin2hex(random_bytes(4)), 0, 8));
+        $quizId = generateQuizDraftId($quizzes);
         $quizzes[] = [
             'quiz_id' => $quizId,
+            'public_quiz_id' => '',
             'title' => $title,
             'subject' => $subject,
+            'question_limit' => $questionLimit,
+            'status' => 'draft',
             'teacher_id' => $_SESSION['user_id'],
-            'created_at' => date('Y-m-d H:i:s')
+            'created_at' => date('Y-m-d H:i:s'),
+            'edited_at' => ''
         ];
 
         if (saveJson('quizzes.json', $quizzes)) {
-            setMessage('success', 'Quiz created. Your Quiz ID is ' . $quizId);
+            setMessage('success', 'Draft created. Add questions or return to My Quizzes to continue later.');
             header('Location: encode_questions.php?quiz_id=' . urlencode($quizId));
             exit;
         }
@@ -35,7 +47,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Create Quiz</title>
-    <link rel="stylesheet" href="../style/css/style.css">
+    <link rel="stylesheet" href="../style/css/style.css?v=20261225">
 </head>
 <body class="workspace-page">
     <div class="app-shell">
@@ -54,10 +66,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             <label for="subject">Subject</label>
             <input id="subject" name="subject" required>
 
-            <button type="submit">Create Quiz <span aria-hidden="true">&rarr;</span></button>
-        </form>
+            <label for="question_limit">Number of Questions</label>
+            <input class="question-limit-input" id="question_limit" name="question_limit" type="number" min="1" step="1" required>
 
-        <p class="form-footer"><a href="dashboard.php">Back to Dashboard</a></p>
+            <button type="submit">Continue to Questions <span aria-hidden="true">&rarr;</span></button>
+        </form>
         </div>
         </main>
     </div>

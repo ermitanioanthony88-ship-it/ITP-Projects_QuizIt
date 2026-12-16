@@ -15,12 +15,12 @@ if (isset($_SESSION['user_id'])) {
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>QuizIt</title>
-    <link rel="stylesheet" href="style/css/style.css">
+    <link rel="stylesheet" href="style/css/style.css?v=20261223">
 </head>
 <body class="home-page">
     <header class="home-header">
         <a class="brand" href="index.php">
-            <img src="assets/quizit-logo.webp" alt="">
+            <span class="brand-mark"><img src="assets/quizit-logo.webp" alt=""></span>
             <span>QuizIt</span>
         </a>
         <p>Quiz maker &amp; learning platform</p>
@@ -31,7 +31,7 @@ if (isset($_SESSION['user_id'])) {
             <p class="eyebrow">Create. Share. Learn.</p>
             <h1>
                 Make Learning<br>
-                <span>More Engaging.</span>
+                More <span class="rotating-word" aria-live="polite" aria-atomic="true">Engaging</span>.
             </h1>
             <p class="hero-description">
                 Create quizzes, share them with your class, and review results—all in one place.
@@ -49,5 +49,6 @@ if (isset($_SESSION['user_id'])) {
             </div>
         </section>
     </main>
+<script src="style/js/script.js?v=20261216" defer></script>
 </body>
 </html>

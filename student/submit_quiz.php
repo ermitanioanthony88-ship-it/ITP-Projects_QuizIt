@@ -4,28 +4,29 @@ requireRole('student');
 
 $quizId = $_SESSION['active_quiz_id'] ?? '';
 $quiz = findQuiz($quizId);
-if ($quiz === null || $_SERVER['REQUEST_METHOD'] !== 'POST') {
+if ($quiz === null || !isQuizPublished($quiz) || $_SERVER['REQUEST_METHOD'] !== 'POST') {
+    unset($_SESSION['active_quiz_id']);
     setMessage('error', 'Invalid quiz submission.');
     header('Location: dashboard.php');
     exit;
 }
 
-$allQuestions = loadJson('questions.json');
-$quizQuestions = [];
-foreach ($allQuestions as $question) {
-    if ($question['quiz_id'] === $quizId) {
-        $quizQuestions[] = $question;
-    }
-}
+$quizQuestions = getQuizQuestions($quizId);
 
 $answers = $_POST['answers'] ?? [];
 $score = calculateScore($quizQuestions, $answers);
+$studentId = $_SESSION['student_id'] ?? '';
+if ($studentId === '') {
+    $studentAccount = findAccountByRole($_SESSION['email'], 'student');
+    $studentId = $studentAccount['student_id'] ?? '';
+}
 
 $result = [
     'student_name' => $_SESSION['name'],
+    'student_id' => $studentId,
     'student_email' => $_SESSION['email'],
     'section' => $_SESSION['section'],
-    'quiz_id' => $quizId,
+    'quiz_id' => getPublicQuizId($quiz),
     'quiz_title' => $quiz['title'],
     'score' => $score,
     'total_questions' => count($quizQuestions),
