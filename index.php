@@ -1,10 +1,10 @@
 <?php
-require_once __DIR__ . '/includes/session.php';
-if (isset($_SESSION['user_id'])) {
-    if ($_SESSION['role'] === 'teacher') {
-        header('Location: teacher/dashboard.php');
+require_once __DIR__ . "/includes/session.php";
+if (isset($_SESSION["user_id"])) {
+    if ($_SESSION["role"] === "teacher") {
+        header("Location: teacher/dashboard.php");
     } else {
-        header('Location: student/dashboard.php');
+        header("Location: student/dashboard.php");
     }
     exit;
 }
