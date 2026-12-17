@@ -234,6 +234,9 @@ $questionLimit = (int)$quiz['question_limit'];
             <p class="empty-state">The question limit is reached. Edit or delete a question to make changes.</p>
         <?php endif; ?>
 
+        <!-- This Break Block is a Quick Fix, Quiz Cards are blocking Option D from being visible -->
+        <br><br><br>
+
         <h2>Saved Questions</h2>
         <?php if ($quizQuestions === []): ?>
             <p class="empty-state">No questions saved yet. Your draft will keep its progress as you add questions.</p>
