@@ -215,6 +215,8 @@ document.querySelectorAll("[data-prefix-select]").forEach(function (container) {
     });
 });
 
+
+// Rotating words animation Here
 const rotatingWord = document.querySelector(".rotating-word");
 const rotatingWords = ["Engaging", "Interactive", "Inspiring", "Fun"];
 

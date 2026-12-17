@@ -68,15 +68,11 @@ textarea:focus-visible {
     outline-offset: 3px;
 }
 
-h1,
-h2,
-h3,
-p {
+h1, h2, h3, p {
     margin-top: 0;
 }
 
-h1,
-h2 {
+h1, h2 {
     color: var(--navy);
     line-height: 1.2;
 }

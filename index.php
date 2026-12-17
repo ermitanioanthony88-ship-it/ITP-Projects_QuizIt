@@ -30,7 +30,7 @@ if (isset($_SESSION["user_id"])) {
         <section class="hero-content">
             <p class="eyebrow">Create. Share. Learn.</p>
             <h1>
-                Make Learning<br>
+                Make Learning<br> <!-- Words in style/js/script.js -->
                 More <span class="rotating-word" aria-live="polite" aria-atomic="true">Engaging</span>.
             </h1>
             <p class="hero-description">
