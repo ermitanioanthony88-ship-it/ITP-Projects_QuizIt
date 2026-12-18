@@ -65,14 +65,10 @@
             '</p>';
     }
 
-    function requireLogin($role = '') {
+    function requireLogin($role = "") {
         if (!isset($_SESSION['user_id'])) {
             setMessage('error', 'Please sign in first.');
-            $loginPage = $role === 'student'
-                ? '../sign_in/student_login.php'
-                : ($role === 'teacher'
-                    ? '../sign_in/teacher_login.php'
-                    : '../index.php');
+            $loginPage = $role === 'student' ? '../sign_in/student_login.php' : ($role === 'teacher' ? '../sign_in/teacher_login.php' : '../index.php');
             header('Location: ' . $loginPage);
             exit;
         }
@@ -135,6 +131,7 @@
         return null;
     }
 
+    // Saves the account to JSON and CSV
     function saveAccount($account) {
         $accounts = loadJson('accounts.json');
         $accounts[] = $account;
@@ -143,9 +140,7 @@
             return false;
         }
 
-        $csvFileName = $account['role'] === 'teacher'
-            ? 'teacher_accounts.csv'
-            : 'student_accounts.csv';
+        $csvFileName = $account['role'] === 'teacher' ? 'teacher_accounts.csv' : 'student_accounts.csv';
         $csvPath = CSV_FOLDER . $csvFileName;
         $isNewFile = !file_exists($csvPath) || filesize($csvPath) === 0;
         $headers = ['id', 'name', 'email', 'role', 'section', 'created_at'];
@@ -239,6 +234,7 @@
             'student_id' => $account['student_id'] ?? '',
             'grade_level' => $account['grade_level'] ?? ''
         ];
+
         $row = [];
         foreach ($headers as $header) {
             $row[] = $accountRow[$header] ?? '';
@@ -539,6 +535,9 @@
         return $filteredResults;
     }
 
+    //As the name suggests, this function deletes a row from the results.csv based on the provided result index and expected result data. 
+    //It ensures that the row being deleted matches the expected result to prevent accidental deletions. 
+    //This function handles file locking to ensure safe access.
     function deleteResultRow($resultIndex, $expectedResult) {
         $path = CSV_FOLDER . 'results.csv';
         if (!is_int($resultIndex) || $resultIndex < 0 || !is_array($expectedResult) || !file_exists($path)) {
