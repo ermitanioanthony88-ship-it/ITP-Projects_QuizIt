@@ -6,6 +6,7 @@ $recentResults = array_values(array_filter(readResults(), function ($result) {
 }));
 $recentResult = count($recentResults) > 0 ? end($recentResults) : null;
 ?>
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
