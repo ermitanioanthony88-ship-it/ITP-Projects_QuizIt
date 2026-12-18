@@ -18,6 +18,7 @@ if ($quizQuestions === []) {
     exit;
 }
 ?>
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -30,29 +31,29 @@ if ($quizQuestions === []) {
     <div class="app-shell">
         <?php include __DIR__ . '/../includes/sidebar.php'; ?>
         <main class="app-main">
-        <div class="container">
+            <div class="container">
 
-        <p class="eyebrow">Your quiz</p>
-        <h1><?= htmlspecialchars($quiz['title']) ?></h1>
-        <p class="subtitle"><?= htmlspecialchars($quiz['subject']) ?> &middot; <?= count($quizQuestions) ?> questions</p>
+                <p class="eyebrow">Your quiz</p>
+                <h1><?= htmlspecialchars($quiz['title']) ?></h1>
+                <p class="subtitle"><?= htmlspecialchars($quiz['subject']) ?> &middot; <?= count($quizQuestions) ?> questions</p>
 
-        <form method="POST" action="submit_quiz.php">
-            <?php foreach ($quizQuestions as $index => $question): ?>
-                <div class="quiz-card">
-                    <p class="eyebrow">Question <?= $index + 1 ?></p>
-                    <h3><?= htmlspecialchars($question['question']) ?></h3>
-                    <?php foreach ($question['choices'] as $letter => $choice): ?>
-                        <label class="choice">
-                            <input type="radio" name="answers[<?= $index ?>]" value="<?= htmlspecialchars($letter) ?>" required>
-                            <?= $letter ?>. <?= htmlspecialchars($choice) ?>
-                        </label>
+                <form method="POST" action="submit_quiz.php">
+                    <?php foreach ($quizQuestions as $index => $question): ?>
+                        <div class="quiz-card">
+                            <p class="eyebrow">Question <?= $index + 1 ?></p>
+                            <h3><?= htmlspecialchars($question['question']) ?></h3>
+                            <?php foreach ($question['choices'] as $letter => $choice): ?>
+                                <label class="choice">
+                                    <input type="radio" name="answers[<?= $index ?>]" value="<?= htmlspecialchars($letter) ?>" required>
+                                    <?= $letter ?>. <?= htmlspecialchars($choice) ?>
+                                </label>
+                            <?php endforeach; ?>
+                        </div>
                     <?php endforeach; ?>
-                </div>
-            <?php endforeach; ?>
 
-            <button type="submit" onclick="return confirm('Submit your answers?')">Submit Quiz</button>
-        </form>
-        </div>
+                    <button type="submit" onclick="return confirm('Submit your answers?')">Submit Quiz</button>
+                </form>
+            </div>
         </main>
     </div>
 </body>

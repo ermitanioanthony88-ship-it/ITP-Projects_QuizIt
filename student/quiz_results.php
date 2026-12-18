@@ -3,6 +3,7 @@ require_once __DIR__ . '/../includes/functions.php';
 requireRole('student');
 $result = $_SESSION['last_result'] ?? null;
 ?>
+
 <!DOCTYPE html>
 <html lang="en">
 <head>

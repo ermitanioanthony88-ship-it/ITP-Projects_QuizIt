@@ -20,6 +20,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     }
 }
 ?>
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -32,21 +33,21 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     <div class="app-shell">
         <?php include __DIR__ . '/../includes/sidebar.php'; ?>
         <main class="app-main">
-        <div class="container form-container">
-        <p class="eyebrow">Ready to learn?</p>
-        <h1>Enter a Quiz ID</h1>
-        <p class="subtitle">Enter the ID your teacher shared with you to find your quiz.</p>
+            <div class="container form-container">
+                <p class="eyebrow">Ready to learn?</p>
+                <h1>Enter a Quiz ID</h1>
+                <p class="subtitle">Enter the ID your teacher shared with you to find your quiz.</p>
 
-        <?php include __DIR__ . '/../includes/message.php'; ?>
+                <?php include __DIR__ . '/../includes/message.php'; ?>
 
-        <form method="POST">
-            <label for="quiz_id">Quiz ID from your teacher</label>
-            <input id="quiz_id" name="quiz_id" placeholder="For example, QZ-48291" required>
-            <button type="submit">Find Quiz <span aria-hidden="true">&rarr;</span></button>
-        </form>
+                <form method="POST">
+                    <label for="quiz_id">Quiz ID from your teacher</label>
+                    <input id="quiz_id" name="quiz_id" placeholder="For example, QZ-48291" required>
+                    <button type="submit">Find Quiz <span aria-hidden="true">&rarr;</span></button>
+                </form>
 
-        <p class="form-footer"><a href="dashboard.php">Back to Dashboard</a></p>
-        </div>
+                <p class="form-footer"><a href="dashboard.php">Back to Dashboard</a></p>
+            </div>
         </main>
     </div>
 </body>
