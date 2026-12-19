@@ -26,9 +26,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     ];
 
     $errorField = "";
-    $error = $firstName === "" || $lastName === ""
-        ? "Please enter both your first and last name."
-        : validateRegistration($name, $email, $password, $confirmPassword, $role);
+    $error = $firstName === "" || $lastName === "" ? "Please enter both your first and last name." : validateRegistration($name, $email, $password, $confirmPassword, $role);
 
     if ($error !== "") {
         if ($firstName === "") {
